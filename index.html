@@ -1,60 +1,99 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  /><link rel="stylesheet" href="style.css" /><title>CodeLens</title>
-  <header>
-    <strong><i>&lt;/&gt;</i> CodeLens</strong>
-    <div class="row">
-      <select id="examples" aria-label="Load example"></select
-      ><button id="edit">Edit C</button
-      ><button class="primary" id="run">Trace code ↗</button>
-    </div>
-  </header>
-  <main>
-    <div class="layout">
-      <section>
-        <footer>
-          <small>main.c &nbsp; / &nbsp; Integer C</small><b id="counter"></b>
-        </footer>
-        <div id="listing"></div>
-        <textarea
-          id="editor"
-          spellcheck="false"
-          hidden
-          aria-label="C source"
-        ></textarea>
-        <footer>
-          <b id="message" role="status"></b
-          ><input id="time" type="range" min="0" aria-label="Trace step" />
-          <div class="row">
-            <button id="start">↺</button><button id="back">← Back</button
-            ><button class="primary" id="play">▶ Play</button
-            ><button id="next">Step →</button><button id="end">End</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CodeLens • C visual debugger</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <strong><i>⌘</i> CodeLens</strong>
+      <div class="row">
+        <select id="examples" aria-label="Choose program"></select
+        ><button id="open">Open .c</button
+        ><input type="file" id="file" accept=".c,.txt" hidden /><button
+          id="save"
+        >
+          ↓ Save .c</button
+        ><button id="quiz">Predict output</button
+        ><button id="help">Guide</button>
+      </div>
+    </header>
+    <main>
+      <div class="hint" id="hint"></div>
+      <div class="layout">
+        <section>
+          <div class="bar">
+            <b>main.c</b>
+            <div class="row">
+              <button id="edit">Edit code</button
+              ><button class="primary" id="run">Trace code ↗</button>
+            </div>
           </div>
-        </footer>
-      </section>
-      <aside>
-        <h3>Live memory</h3>
-        <h2>Call stack</h2>
-        <div id="frames"></div>
-        <hr />
-        <small>Console output</small>
-        <pre id="consoleOut"></pre>
-        <hr />
-        <details>
-          <summary>Supported syntax</summary>
-          <p>
-            Use int functions, integer parameters, one declaration per
-            statement, fixed arrays, if/else, for, while and printf with %d. Use
-            unique variable names per function. No pointers, input, prototypes
-            or block scoping.
-          </p>
-        </details>
-      </aside>
-    </div>
-  </main>
-  <script src="engine.js"></script>
-  <script src="app.js"></script>
+          <div id="listing" aria-label="Trace listing"></div>
+          <textarea
+            id="editor"
+            aria-label="C source"
+            spellcheck="false"
+            hidden
+          ></textarea>
+          <label class="bar"
+            >Program input<input
+              id="stdin"
+              placeholder="Space-separated integers for scanf"
+              autocomplete="off"
+          /></label>
+          <footer>
+            <div class="bar">
+              <small id="counter"></small><b id="message" role="status"></b>
+            </div>
+            <input id="time" type="range" min="0" aria-label="Trace step" />
+            <div class="row">
+              <button id="start" title="Restart">↺</button
+              ><button id="back">← Back</button
+              ><button class="primary" id="play">▶ Play</button
+              ><button id="next">Step →</button><button id="end">End</button
+              ><select id="speed" aria-label="Playback speed">
+                <option value="1200">0.5×</option>
+                <option value="600" selected>1×</option>
+                <option value="300">2×</option>
+                <option value="120">5×</option></select
+              ><button id="undo" hidden>Undo edit</button>
+            </div>
+          </footer>
+        </section>
+        <aside>
+          <div class="bar">
+            <div class="row">
+              <button id="memory" class="on">Memory</button
+              ><button id="calls">Calls</button
+              ><button id="events">Trace</button>
+            </div>
+            <small id="depth"></small>
+          </div>
+          <div id="frames"></div>
+          <div id="tip">
+            Click an integer to change it. Click a pointer to locate its target.
+          </div>
+          <div class="bar">
+            <small>Console output</small><small id="consumed"></small>
+          </div>
+          <pre id="consoleOut"></pre>
+        </aside>
+      </div>
+      <p>
+        Click a line to set a breakpoint. Use ← and → to step. Addresses are
+        simulated.
+      </p>
+    </main>
+    <dialog id="modal">
+      <form method="dialog"><button style="float: right">Close</button></form>
+      <h2 id="title"></h2>
+      <div id="body"></div>
+    </dialog>
+    <script src="engine.js"></script>
+    <script src="examples.js"></script>
+    <script src="app.js"></script>
+  </body>
 </html>

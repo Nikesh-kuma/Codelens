@@ -1,23 +1,31 @@
 # CodeLens
 
-Step through a small C program and watch its call stack change. Open **index.html** in a modern browser. No compiler or install required.
+A local visual debugger and practice lab for learning integer C. Open **index.html** in a recent Chrome, Edge or Firefox browser. Keep the JavaScript and CSS files together. No installation, account or network required.
 
-## Try it
+## Three experiments
 
-1. Step through factorial until n reaches zero. Rewind and compare the frames.
-2. Choose Bubble sort and watch the array during each swap.
-3. Select Edit C, change a value, then Trace code. End jumps to console output.
+1. **Follow a pointer.** Start in Pointers · swap. Click the amber pointer for a to locate x in main. Step through the two writes. End shows 42 7.
+2. **Change a run.** Select factorial and step twice to read 5. Click the value of n and change it to 4. Choose End to see 24. Undo edit and End restore 120. Changes take effect **after** the selected event. Replaying earlier steps with new values discards later edits. Source stays unchanged.
+3. **Find a leak.** Choose Heap · dynamic array. Remove free(p) in Edit code, select Trace code, then End. Inspect the allocation left behind.
 
-## How it works
+## Daily practice
 
-The tokenizer and recursive descent parser in engine.js build functions for each statement. Execution records snapshots of local variables and output. app.js renders those snapshots. No native compilation or eval. With Node 18 or later, run `node test.js` to check the interpreter.
+- Load an example, choose the blank program, or open a .c file. Enter whitespace-separated integers before tracing scanf. Use Ctrl + Enter to rebuild the trace.
+- Click an executable line to toggle a breakpoint. Play stops on the next event on a marked line. Step backward or forward with the arrow keys, drag the slider or jump from Trace. Playback speed ranges from 0.5× to 5×.
+- Memory displays stack frames and live heap allocations. Green cells changed since the preceding snapshot. Question marks indicate uninitialised values. Short arrays show relative magnitudes. Calls shows the call tree through the current step, with return values as calls finish.
+- Predict output covers nine original sample programs. Answers are compared after trimming outer whitespace. Progress is stored locally if the browser permits. Save .c exports the current source. Save before opening a new file or closing the tab. Manual value changes and input are separate from source.
 
-## Language boundaries
+## Supported language
 
-This educational subset expects int functions, integer parameters, main(), decimal integers, one declaration per statement, fixed 1D arrays of up to 64 elements, arithmetic, comparisons, assignments, if/else, while, three-part for loops, return and printf with %d. Use ++ and -- as separate statements. Use unique local names within a function. Functions have one scope each. Integer division truncates toward zero. Numbers use JavaScript safe integers, without C overflow semantics.
+The interpreter models signed 32-bit integers and simulated four-byte slots. It supports int and void functions, simple prototypes, recursion, local scope, multiple declarations, one-dimensional integer arrays, single int pointers, address-of, dereference, pointer offsets, array arguments, sizeof(int), malloc, calloc, free, comparisons, arithmetic, short-circuit logic, if/else, for, while, do/while, switch, break, continue, return and simple printf/scanf with %d. Use increments as statements.
 
-No pointers, scanf, string variables, prototypes, macros, floating point or full C diagnostics. Unsupported code may behave differently than in a compiler. Traces stop at 1,200 snapshots, 40 frames or a memory budget. Rewinding navigates a recorded trace. Editing starts a new one.
+This is a teaching subset. No preprocessing beyond skipping includes, global variables, floats, general strings, structs, multidimensional arrays, function pointers or arbitrary casts. Use decimal literals. Function arguments are evaluated left to right. The parser may accept code rejected by a C compiler or reject valid C. Undefined behaviour and type checking are modelled only in part. Check graded work with your course compiler.
 
-## Publish on GitHub
+Limits include 12,000 source characters, 6,000 input characters, 128 integers per array or allocation, 40 active calls, 1,800 snapshots and a trace memory budget. The browser interprets source locally without eval or native compilation.
 
-Create an empty repository and upload the contents of this folder with index.html at the repository root. To host a demo, enable GitHub Pages from the main branch and root folder.
+## Development
+
+- engine.js tokenizes, parses, runs and snapshots the program. Integer edits rerun it deterministically from the same input.
+- examples.js contains the nine lessons and starter program.
+- app.js handles playback, memory inspection, calls, file operations and quizzes.
+- Run **node test.js** with Node 20 or newer for the interpreter regression suite. It covers all samples, manual changes, scope, pointer writes, allocation errors, loops, switch fallthrough, overflow and trace limits.
