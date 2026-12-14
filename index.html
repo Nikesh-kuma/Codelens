@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><link rel="stylesheet" href="style.css" /><title>CodeLens</title>
+  <header>
+    <strong><i>&lt;/&gt;</i> CodeLens</strong>
+    <div class="row">
+      <select id="examples" aria-label="Load example"></select
+      ><button id="edit">Edit C</button
+      ><button class="primary" id="run">Trace code ↗</button>
+    </div>
+  </header>
+  <main>
+    <div class="layout">
+      <section>
+        <footer>
+          <small>main.c &nbsp; / &nbsp; Integer C</small><b id="counter"></b>
+        </footer>
+        <div id="listing"></div>
+        <textarea
+          id="editor"
+          spellcheck="false"
+          hidden
+          aria-label="C source"
+        ></textarea>
+        <footer>
+          <b id="message" role="status"></b
+          ><input id="time" type="range" min="0" aria-label="Trace step" />
+          <div class="row">
+            <button id="start">↺</button><button id="back">← Back</button
+            ><button class="primary" id="play">▶ Play</button
+            ><button id="next">Step →</button><button id="end">End</button>
+          </div>
+        </footer>
+      </section>
+      <aside>
+        <h3>Live memory</h3>
+        <h2>Call stack</h2>
+        <div id="frames"></div>
+        <hr />
+        <small>Console output</small>
+        <pre id="consoleOut"></pre>
+        <hr />
+        <details>
+          <summary>Supported syntax</summary>
+          <p>
+            Use int functions, integer parameters, one declaration per
+            statement, fixed arrays, if/else, for, while and printf with %d. Use
+            unique variable names per function. No pointers, input, prototypes
+            or block scoping.
+          </p>
+        </details>
+      </aside>
+    </div>
+  </main>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</html>
